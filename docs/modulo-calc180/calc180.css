@@ -1,0 +1,49 @@
+/* ===== CALCULADORA RAPIDA 180 DIAS (botao flutuante + folha) ===== */
+/* Copiado do VTO v4.5. Unica mudanca: o botao fica visivel sempre
+   (no VTO ele so aparecia nas abas Fluxo e Matriculas) e o campo de
+   data ganhou estilo proprio (no VTO vinha da classe global .campo). */
+.calc180-fab{display:flex;position:fixed;right:20px;bottom:124px;z-index:95;width:56px;height:56px;border-radius:50%;border:none;background:#007bff;color:white;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,123,255,.4);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;align-items:center;justify-content:center;font-family:inherit;line-height:1}
+.calc180-fab:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(0,123,255,.5)}
+.calc180-fab:active{transform:scale(.9)}
+.calc180-fab.pulsar::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid rgba(0,123,255,.55);animation:calc180Anel 1s ease-out 2}
+@keyframes calc180Anel{from{transform:scale(.85);opacity:1}to{transform:scale(1.5);opacity:0}}
+.calc180-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);z-index:600;opacity:0;transition:opacity .2s ease}
+.calc180-overlay.aberto{opacity:1}
+.calc180-folha{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:100%;max-width:380px;background:white;border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);z-index:601;padding:12px 20px 26px;transition:transform .42s cubic-bezier(.22,1.28,.32,1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box}
+.calc180-folha *{box-sizing:border-box}
+.calc180-folha.aberta{transform:translate(-50%,0)}
+.calc180-folha::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:#dee2e6;margin:0 auto 12px}
+.calc180-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calc180-titulo{font-size:1rem;font-weight:700;color:#343a40}
+.calc180-fechar{border:none;background:#f8f9fa;color:#6c757d;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;transition:all .2s;font-family:inherit;line-height:1}
+.calc180-fechar:hover{background:#e9ecef;color:#343a40;transform:scale(1.1)}
+.calc180-campo label{display:block;font-size:.9rem;font-weight:600;color:#495057;margin-bottom:6px}
+.calc180-campo input{width:100%;padding:12px 14px;font-size:1rem;border:2px solid #dee2e6;border-radius:8px;outline:none;transition:border-color .2s;font-family:inherit}
+.calc180-campo input:focus{border-color:#007bff}
+.calc180-nota{font-size:.75rem;color:#6c757d;margin-top:6px;line-height:1.4}
+.calc180-vazio{font-size:.85rem;color:#adb5bd;padding:18px 0;text-align:center}
+.calc180-painel{margin-top:14px;border-radius:14px;padding:16px;text-align:center;border:2px solid #e9ecef;background:#f8f9fa;transition:background .3s,border-color .3s}
+.calc180-painel.ok{background:#eafaf1;border-color:#28a745}
+.calc180-painel.alerta{background:#fff3cd;border-color:#fd7e14}
+.calc180-painel.critico{background:#f8d7da;border-color:#dc3545}
+.calc180-painel.estourado{background:#dc3545;border-color:#b02a37}
+.calc180-numeros{display:flex;justify-content:center;gap:32px;margin-bottom:10px}
+.calc180-num{font-size:2rem;font-weight:800;line-height:1;display:block;transition:color .3s}
+.calc180-rotulo{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#6c757d;display:block;margin-top:4px}
+.calc180-painel.ok .calc180-num{color:#28a745}
+.calc180-painel.alerta .calc180-num{color:#fd7e14}
+.calc180-painel.critico .calc180-num{color:#dc3545}
+.calc180-painel.estourado .calc180-num,.calc180-painel.estourado .calc180-rotulo{color:white}
+.calc180-barra-trilho{height:8px;border-radius:4px;background:rgba(0,0,0,.08);overflow:hidden;margin:6px 0 10px}
+.calc180-barra{height:100%;border-radius:4px;width:0;background:#28a745;transition:width .5s cubic-bezier(.22,1.2,.32,1),background .3s}
+.calc180-painel.alerta .calc180-barra{background:#fd7e14}
+.calc180-painel.critico .calc180-barra{background:#dc3545}
+.calc180-painel.estourado .calc180-barra{background:white}
+.calc180-msg{font-size:.88rem;font-weight:700;line-height:1.4}
+.calc180-painel.ok .calc180-msg{color:#155724}
+.calc180-painel.alerta .calc180-msg{color:#856404}
+.calc180-painel.critico .calc180-msg{color:#721c24}
+.calc180-painel.estourado .calc180-msg{color:white}
+.calc180-msg.pop{animation:calc180Pop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes calc180Pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.calc180-folha,.calc180-overlay,.calc180-fab,.calc180-barra{transition:none}.calc180-fab.pulsar::after{animation:none;display:none}.calc180-msg.pop{animation:none}}

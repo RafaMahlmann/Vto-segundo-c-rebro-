@@ -1,0 +1,23 @@
+<!-- CALCULADORA RAPIDA 180 DIAS (botao flutuante + folha) -->
+<button type="button" class="calc180-fab" id="calc180Fab" onclick="abrirCalc180()" title="Calculadora rapida dos 180 dias" aria-label="Abrir calculadora dos 180 dias">&#128197;</button>
+<div class="calc180-overlay" id="calc180Overlay" onclick="fecharCalc180()"></div>
+<div class="calc180-folha" id="calc180Folha" role="dialog" aria-label="Calculadora dos 180 dias">
+    <div class="calc180-topo">
+        <span class="calc180-titulo">&#128197; Prazo dos 180 dias</span>
+        <button type="button" class="calc180-fechar" onclick="fecharCalc180()" title="Fechar (Esc)">&#10005;</button>
+    </div>
+    <div class="calc180-campo">
+        <label for="calc180Data">Data da 1&ordf; vistoria (inicio da contagem):</label>
+        <input type="date" id="calc180Data" oninput="calc180Digitou()" onchange="calc180Digitou()">
+        <div class="calc180-nota" id="calc180Nota" style="display:none"></div>
+    </div>
+    <div class="calc180-vazio" id="calc180Vazio">Escolha a data para ver a contagem.</div>
+    <div class="calc180-painel" id="calc180Painel" style="display:none">
+        <div class="calc180-numeros">
+            <div><span class="calc180-num" id="calc180Corridos">0</span><span class="calc180-rotulo">dias corridos</span></div>
+            <div><span class="calc180-num" id="calc180Restantes">0</span><span class="calc180-rotulo">dias at&eacute; os 180</span></div>
+        </div>
+        <div class="calc180-barra-trilho"><div class="calc180-barra" id="calc180Barra"></div></div>
+        <div class="calc180-msg" id="calc180Msg"></div>
+    </div>
+</div>
